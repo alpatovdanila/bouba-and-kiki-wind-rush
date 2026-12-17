@@ -1,0 +1,60 @@
+Bouba & Kiki • Wind Rush
+Sound effects and source credits
+
+Cute Cartoon Jump Sound Effect
+Boing Raw Copyright 2005 cfork <http://freesound.org/people/cfork/>
+Boing Jump Copyright 2012 Iwan Gabovitch <http://qubodup.net>
+https://opengameart.org/node/13925
+Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+The game uses a trimmed, filtered Opus edit, with different playback speeds for jumps and double jumps.
+
+Pixabay Content License
+https://pixabay.com/service/license-summary/
+The game uses edited excerpts, filtered and transcoded to mono Opus.
+The following source pages identify the original recordists or uploader.
+These effects are part of the game. Do not redistribute them standalone.
+
+Coin Pickup — Phenala via Freesound
+https://pixabay.com/sound-effects/film-special-effects-coin-pickup-98269/
+Cartoon Spring Boing — Universfield
+https://pixabay.com/sound-effects/film-special-effects-cartoon-spring-boing-140378/
+Fast Whoosh — StudioKolomna
+https://pixabay.com/sound-effects/film-special-effects-fast-whoosh-118248/
+Pillow Throw01 — Aiyumi via Freesound
+https://pixabay.com/sound-effects/household-pillow-throw01-75740/
+Crate Break 1 — kevinkace via Freesound
+https://pixabay.com/sound-effects/film-special-effects-crate-break-1-93926/
+Air Hockey Smack — krb21 via Freesound
+https://pixabay.com/sound-effects/film-special-effects-air-hockey-smack-61272/
+Small Propeller Plane Flyby — kalsstockmedia
+https://pixabay.com/sound-effects/film-special-effects-small-propeller-plane-flyby-341994/
+Sleigh Bells Shaking — se2001 via Freesound
+https://pixabay.com/sound-effects/film-special-effects-sleigh-bells-shaking-67086/
+Grass Rustling 05 — DRAGON-STUDIO
+https://pixabay.com/sound-effects/nature-grass-rustling-05-511299/
+Water Splash Small — morganveilleux via Freesound
+https://pixabay.com/sound-effects/film-special-effects-water-splash-small-79923/
+Sound Effect - Steam Train — ScottishPerson
+https://pixabay.com/sound-effects/film-special-effects-sound-effect-steam-train-248534/
+
+Creative Commons Zero 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+Excerpts from the following recordings were filtered, faded and transcoded to mono Opus.
+
+Racing Car Engine Sound Loops (loop_3_0.wav) — domasx2
+https://lpc.opengameart.org/content/racing-car-engine-sound-loops
+Chicken clucking — Breviceps
+https://freesound.org/people/Breviceps/sounds/456803/
+tractor idling — videog
+https://freesound.org/people/videog/sounds/149193/
+Pigeon flock flying away in Toronto — TRP
+https://freesound.org/people/TRP/sounds/616623/
+Cow – Moo 1 — JarredGibb
+https://freesound.org/people/JarredGibb/sounds/233130/
+Mini horse or pony, short neigh — TheKingOfGeeks360
+https://freesound.org/people/TheKingOfGeeks360/sounds/839525/
+Dog bark 1 — Sadiquecat
+https://freesound.org/people/Sadiquecat/sounds/850822/
+
+The pop, match, matchkiki, yay, click and wheel sounds come from the original Bouba & Kiki project.
