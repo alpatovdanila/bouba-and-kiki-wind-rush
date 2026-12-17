@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.blend*
+*.zip
+review/*.png
+review/*.log
+review/*.json
+review/*.mp4
+__pycache__/
+*.local
+.env
+.env.*
+/*_theme.mp3
+art/sfx/

@@ -1,0 +1,134 @@
+/* Same white ink, proportions and timing as the earlier studio signatures. */
+#studio-intro {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  z-index: 10000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  background: #201835;
+  background: radial-gradient(ellipse at 38% 144%, #216b86 3%, #243554 45%, #231a38 78%, #18152a);
+  --settle: 0.56s;
+}
+#studio-intro:hover,
+#studio-intro:active {
+  scale: 1;
+  translate: 0;
+  filter: none;
+}
+#studio-intro ~ #loading {
+  display: none;
+}
+#studio-intro::before {
+  content: '';
+  position: absolute;
+  inset: -130px;
+  z-index: -1;
+  background: url('./studio-print.svg') center / clamp(230px, 24vw, 480px) auto repeat;
+  opacity: 0.105;
+  animation: glidePrint 6.5s linear both;
+  mask-image: radial-gradient(ellipse at 50% 49%, #0002 8%, #000 58%);
+}
+@keyframes glidePrint {
+  to {
+    transform: translate(62px, -21px);
+  }
+}
+.studioCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(1.4vw, 16px);
+  transform: translateY(-4vh);
+}
+.studioCard .ink {
+  clip-path: inset(0 100% 0 0);
+  animation: writeOn 1.5s cubic-bezier(0.55, 0.1, 0.35, 1) calc(var(--settle) + 0.1s) forwards;
+}
+@keyframes writeOn {
+  to {
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+#studio {
+  display: block;
+  width: min(84vw, max(52vw, 620px), 120vh);
+  height: auto;
+  animation: studioIn 0.5s ease var(--settle) both;
+}
+@keyframes studioIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+#presents {
+  margin-top: min(1.8vw, 22px);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: presentsIn 0.5s ease-out calc(var(--settle) + 1.72s) forwards;
+}
+#presents img {
+  display: block;
+  height: auto;
+  width: min(20vw, max(10vw, 128px), 24vh);
+}
+@keyframes presentsIn {
+  to {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+}
+#studio-intro .skip {
+  position: absolute;
+  bottom: max(1.45em, env(safe-area-inset-bottom));
+  right: 1.75em;
+  font:
+    600 clamp(13px, 1.15vw, 19px) 'Fredoka',
+    sans-serif;
+  color: #e8faffaf;
+}
+@media (prefers-reduced-motion: reduce) {
+  #studio-intro *,
+  #studio-intro::before {
+    animation: none !important;
+  }
+  .studioCard .ink {
+    clip-path: none;
+  }
+  #presents {
+    opacity: 1;
+    transform: none;
+  }
+}
+#loadSteps {
+  display: block;
+  appearance: none;
+  width: min(68vw, 15em);
+  height: 0.76em;
+  border: 0.14em solid var(--ink);
+  border-radius: 1em;
+  overflow: hidden;
+  background: var(--ink);
+  color: #abf242;
+}
+#loadSteps::-webkit-progress-bar {
+  background: var(--ink);
+}
+#loadSteps::-webkit-progress-value {
+  background: #abf242;
+  border-radius: 1em;
+  transition: width 0.24s;
+}
+#loadSteps::-moz-progress-bar {
+  background: #abf242;
+  border-radius: 1em;
+}

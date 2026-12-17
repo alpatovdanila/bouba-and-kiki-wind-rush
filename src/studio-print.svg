@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="284" viewBox="0 0 360 284">
+ <g fill="none" stroke="#bae8ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+ <g id="ball" transform="translate(53 61) rotate(13)">
+  <path d="M-21 0C-22-21 18-25 21-2S-20 27-21 0ZM0-16Q-13-15-16-29Q-4-29 0-16Q4-31 16-32Q14-17 0-16"/>
+  <path d="M-36 9H-48M-35-1H-58M-7 0V-3M7 0V-3M-4 5Q0 10 4 5"/>
+ </g>
+ <g id="gem" transform="translate(149 105) rotate(-17)">
+  <path d="M-22-6L-11-18H11L22-6L0 19ZM-22-6H22M-10-17L-8-6L0 19L8-6L10-17M-8-6L0-17L8-6"/>
+ </g>
+ <path id="puff" d="M220 54C204 54 206 34 218 35C216 17 243 14 246 34C265 31 263 54 249 54Z"/>
+ <path id="flash" d="M315 43L300 60H310L302 75L323 54H311Z"/>
+ <g transform="translate(180 142)">
+  <use href="#ball"/><use href="#gem"/><use href="#puff" x="-360"/><use href="#flash" x="-360"/>
+ </g>
+ <path d="M100 121H119M94 129H111M277 270H292M282 262H300M102 32L106 39 113 40 106 44 104 52 100 44 94 42 100 39Z M283 164L287 173 293 174 286 177 283 186 280 178 272 176 280 172Z"/>
+ </g>
+</svg>
