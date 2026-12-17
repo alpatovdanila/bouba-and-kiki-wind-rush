@@ -1,5 +1,6 @@
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import assert from 'node:assert/strict'
 
 // Listen to the level track's gain node independently of the effects bus.
@@ -7,7 +8,7 @@ import assert from 'node:assert/strict'
 const server = await preview({ preview: { port: 5194 } })
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 640 } })
+  const page = await replayPage(browser, { viewport: { width: 1080, height: 640 } })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.addInitScript(() => {

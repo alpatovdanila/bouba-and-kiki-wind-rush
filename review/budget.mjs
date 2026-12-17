@@ -3,6 +3,7 @@
 // Use perf.mjs for wall-clock pacing on the same machine.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import { routes } from '../tests/controls.js'
 import { summit } from '../tests/winter-controls.js'
@@ -19,7 +20,7 @@ try {
   const args = process.argv.slice(2)
   const levels = args.length ? args : Object.keys(scripts)
   for (const name of levels) {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+    const page = await replayPage(browser, { viewport: { width: 1280, height: 720 } })
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {

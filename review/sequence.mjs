@@ -2,6 +2,7 @@
 // Inject input immediately before the key state is sampled so a dropped
 // display frame cannot lose a tap. No simulation or clock overrides.
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import { routes } from '../tests/controls.js'
 import { summit } from '../tests/winter-controls.js'
@@ -65,7 +66,7 @@ if (process.env.NVIDIA) {
 const save = () =>
   writeFileSync('review/sequence-' + (process.env.TAG || 'current') + '.json', JSON.stringify(output))
 try {
-  const page = await browser.newPage({ viewport: { width, height } })
+  const page = await replayPage(browser, { viewport: { width, height } })
   const errors = []
   page.on('pageerror', (e) => {
     errors.push(e.message)

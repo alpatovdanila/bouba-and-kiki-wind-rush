@@ -1,5 +1,6 @@
 // Capture the real scene and HUD using the game clock at 60 fps. No audio.
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -21,7 +22,7 @@ const server = await createServer({
 })
 await server.listen()
 const browser = await chromium.launch({ channel: 'chrome' })
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+const page = await replayPage(browser, { viewport: { width: 1280, height: 720 } })
 page.on('pageerror', console.error)
 const ff = spawn(
   process.env.FFMPEG || 'ffmpeg',

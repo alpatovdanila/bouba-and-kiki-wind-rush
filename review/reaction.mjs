@@ -1,6 +1,7 @@
 // Real-time input test. Only steering uses distance. Jump and dash timing
 // starts when the HUD publishes a bright prompt, before the next screen paint.
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 import { playSteering, steering } from '../tests/controls.js'
@@ -75,7 +76,7 @@ async function replay(page, route) {
 async function play(side) {
   const browser = await chromium.launch({ channel: 'chrome', headless: true })
   try {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 850 } })
+    const page = await replayPage(browser, { viewport: { width: 1440, height: 850 } })
     await page.addInitScript(() => localStorage.setItem('wind-rush.practice', '1'))
     if (mixed) await replay(page, side)
     await page.goto(server.resolvedUrls.local[0])

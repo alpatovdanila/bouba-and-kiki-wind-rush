@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 const server = await createServer({
@@ -8,7 +9,7 @@ const server = await createServer({
 await server.listen()
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
-  const page = await browser.newPage({
+  const page = await replayPage(browser, {
     hasTouch: true,
     isMobile: true,
     viewport: { width: 393, height: 852 },

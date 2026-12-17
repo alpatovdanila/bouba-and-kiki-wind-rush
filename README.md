@@ -17,6 +17,10 @@ Use Node.js 24 and run `npm ci` in a fresh checkout. Open the game over HTTP in 
 
 Saves and settings stay in this browser on this origin. Changing the port gives you a separate record.
 
+## First run
+
+Sky Orchard introduces steering, jumping and dashing, friends, the first manual gap, fork signs and the crate wall. Each spotlight eases time to a stop in a quarter of a second. Press **Space** or tap **Continue** to resume. Press again to jump when the road ends. The final tip saves `wind-rush.onboarding.v1` in local storage. Clearing that one key and reloading replays the introduction without changing scores.
+
 ## Controls
 
 | Action | Keyboard | Touch |
@@ -90,6 +94,7 @@ Run the browser checks with Chrome installed. Development and playtest servers e
 | `npm run test:browser`, `npm run test:touch` | Keyboard, touch, retries and saved progress |
 | `npm run test:graphics`, `npm run test:playtest-mode` | Renderer settings, lighting and uninterrupted play during edits |
 | `npm run test:budget` | Sample all four replays. Append `-- orchard`, `-- winter`, `-- bedroom` or `-- farm` to isolate one. |
+| `npm run test:onboarding` | Fresh Sky Orchard profile, five tutorial pauses, sound levels, jump, wall, replay and reload. Set `TOUCH=1` for portrait touch. |
 | `npm run test:sequence` | Drive all four courses on a real-time clock through the Next buttons in one Chrome tab. Record frame intervals, heap samples, WebGPU allocations and device cleanup. See [settings and results](review/performance.md). |
 | `npm run test:frames` | Measure real animation frame intervals on the opening course. See [desktop results](review/performance.md). |
 | `npm run test:effects` | Check all 27 sound samples, moving sources, race engines and pause |

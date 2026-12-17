@@ -1,5 +1,6 @@
 import { preview } from 'vite'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import assert from 'node:assert/strict'
 const remote = process.env.GAME_URL
 const server = remote ? null : await preview({ preview: { port: 5198 } })
@@ -10,7 +11,7 @@ try {
       args: forceFallback ? ['--disable-webgpu'] : [],
     })
     try {
-      const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+      const page = await replayPage(browser, { viewport: { width: 1366, height: 768 } })
       const errors = []
       page.on('pageerror', (err) => errors.push(err.message))
       page.on('response', (r) => {

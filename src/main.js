@@ -1,3 +1,4 @@
+import { onboarding } from './onboarding.js'
 import { playback } from './playback.js'
 import { performanceMeter } from './performance.js'
 import { reunion } from './reunion.js'
@@ -106,6 +107,13 @@ practice.onchange = () => {
   } catch {}
 }
 const prefersTouch = matchMedia('(pointer:coarse)').matches
+const lesson =
+  level === 'orchard'
+    ? onboarding(sound, prefersTouch, () => {
+        keys.clear()
+        jump = dash = false
+      })
+    : null
 
 function showRecord() {
   const p = completion(save)
@@ -197,6 +205,7 @@ function switchTo(next) {
   el('#menu').ariaLabel = next === 'ready' ? 'How to play' : 'Pause'
 }
 function reset(go) {
+  lesson?.reset()
   run = createRun(save.rare)
   endTime = split = toastTime = 0
   view.reset()
@@ -362,13 +371,19 @@ function animateFinish(dt) {
 function tick(now) {
   if (closing) return
   const realDt = Math.max(0, Math.min(0.083, (now - previous) / 1000))
-  const dt = realDt * (mode === 'running' ? flybyScale(run) : 1)
   previous = now
   if (el('#display').open) {
     view.stats.pause()
     frameId = requestAnimationFrame(tick)
     return
   }
+  if (mode === 'running' && lesson?.frozen) {
+    view.stats.pause()
+    frameId = requestAnimationFrame(tick)
+    return
+  }
+  const pace = mode === 'running' ? (lesson?.advance(run, realDt) ?? 1) : 1
+  const dt = realDt * pace * (mode === 'running' ? flybyScale(run) : 1)
   if (mode === 'running') {
     lag += dt
     while (lag >= DT && mode === 'running') {
@@ -387,12 +402,18 @@ function tick(now) {
     sound.field.begin(mode === 'running' && sound.enabled && !run.respawn && !document.hidden)
     const pose = mode === 'running' ? motion.sample(run, lag / DT) : run
     view.render(pose, dt, mode, endTime)
-    sound.mixMotion(run, dt, flybyScale(run))
+    if (mode === 'running') lesson?.place(view.camera, pose)
+    if (pace === 0) sound.stopMotion()
+    else sound.mixMotion(run, dt, flybyScale(run))
     view.stats.end(now)
   } else view.stats.pause()
   frameId = requestAnimationFrame(tick)
 }
 function press(code) {
+  if (mode === 'running' && lesson?.blocking) {
+    if (code === 'Space' || code === 'Enter') lesson.resume()
+    return
+  }
   if (mode === 'ready') {
     if (code === 'Enter' || code === 'Space' || code === 'ArrowUp') reset(true)
     return
@@ -457,6 +478,11 @@ function bind() {
   addEventListener('keydown', (e) => {
     if (closing || el('#display').open) return
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
+    if (mode === 'running' && lesson?.blocking && e.code === 'Tab') {
+      e.preventDefault()
+      el('#lessonGo').focus()
+      return
+    }
     if (e.target instanceof HTMLButtonElement && ['Space', 'Enter'].includes(e.code)) return
     sound.unlock()
     if (e.code === 'Escape' || e.code === 'KeyP') {

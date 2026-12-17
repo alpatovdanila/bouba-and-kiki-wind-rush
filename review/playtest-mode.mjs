@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 
 // Use real file-change notifications without rewriting project files.
@@ -14,7 +15,7 @@ const browser = await chromium.launch({ channel: 'chrome' })
 try {
   assert.equal(server.config.server.hmr, false)
   assert.equal(server.config.server.ws, false)
-  const page = await browser.newPage({ viewport: { width: 832, height: 468 } })
+  const page = await replayPage(browser, { viewport: { width: 832, height: 468 } })
   const errors = []
   let navigations = 0
   page.on('pageerror', (e) => errors.push(e.message))

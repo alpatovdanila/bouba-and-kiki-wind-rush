@@ -160,6 +160,10 @@ export class Sound {
   }
   // The full recording spans several runs. Pause preserves its playhead.
   // Lower the mix briefly so an impact or the score pops stay audible.
+  duck(active) {
+    this.ducked = active
+    if (this.mode === 'running') this.setMode(this.mode)
+  }
   setMode(mode) {
     this.mode = mode
     const silent = !this.enabled || document.hidden || mode === 'paused' || mode === 'help'
@@ -181,9 +185,13 @@ export class Sound {
       if (mode === 'ready' && song.currentTime > 0) song.currentTime = 0
       return
     }
-    const level = mode === 'running' ? 0.42 : mode === 'crash' ? 0.17 : 0.25
+    const level = mode === 'running' ? (this.ducked ? 0.11 : 0.42) : mode === 'crash' ? 0.17 : 0.25
     if (this.music)
-      this.music.gain.setTargetAtTime(level, this.context.currentTime, mode === 'crash' ? 0.03 : 0.16)
+      this.music.gain.setTargetAtTime(
+        level,
+        this.context.currentTime,
+        mode === 'crash' ? 0.03 : this.ducked ? 0.065 : 0.105,
+      )
     else song.volume = level
     if (song.paused)
       song.play().catch((e) => {

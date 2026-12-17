@@ -8,6 +8,7 @@
     "dev:playtest": "vite --mode playtest --port 5188",
     "build": "vite build && node tools/pack-models.mjs dist",
     "pack:audio": "node tools/pack-audio.mjs",
+    "test:onboarding": "node review/onboarding.mjs",
     "test:sequence": "node review/sequence.mjs",
     "test:frames": "node review/perf.mjs 1280",
     "preview": "vite preview",

@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { replayPage } from '../review/replay-page.mjs'
 import { mkdir } from 'node:fs/promises'
 import { createServer } from 'vite'
 const args = process.argv.slice(2)
@@ -14,7 +15,7 @@ const browser = await chromium.launch({
   headless: true,
   args: ['--enable-unsafe-webgpu', '--disable-background-timer-throttling'],
 })
-const page = await browser.newPage({
+const page = await replayPage(browser, {
   viewport: { width: Number(process.env.WIDTH) || 1440, height: Number(process.env.HEIGHT) || 850 },
 })
 page.on('console', (m) => {

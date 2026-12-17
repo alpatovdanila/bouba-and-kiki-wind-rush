@@ -2,6 +2,7 @@
 // sample levels and names are inspected. No recording or system audio needed.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 const server = await createServer({
   cacheDir: 'node_modules/.vite-sfx',
@@ -12,7 +13,7 @@ const browser = await chromium.launch({ channel: 'chrome' })
 const errors = []
 try {
   for (const level of ['orchard', 'winter', 'bedroom', 'farm']) {
-    const page = await browser.newPage({ viewport: { width: 960, height: 540 } })
+    const page = await replayPage(browser, { viewport: { width: 960, height: 540 } })
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
       if (m.type() === 'error' || m.text().includes('decode effect')) errors.push(m.text())

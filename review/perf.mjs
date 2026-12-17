@@ -4,6 +4,7 @@
 // soon as the game accepts Space to include first-frame compilation stalls.
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 
 const server = await createServer({
@@ -29,7 +30,7 @@ function measure(frames) {
 }
 
 async function test(width) {
-  const page = await browser.newPage({ viewport: { width, height: (width * 9) / 16 } })
+  const page = await replayPage(browser, { viewport: { width, height: (width * 9) / 16 } })
   const errors = []
   page.on('pageerror', (e) => {
     errors.push(e)

@@ -12,8 +12,8 @@ Toybox Twist | twist | Markers | L → R | 70.07 | 212 | 8/8 | 0 | 0 | No | 612 
 Toybox Twist | twist | 250 ms | L → R | 69.96 | 212 | 8/8 | 0 | 0 | No | 612 | 82% | 10 | 0 + 0 | 4
 Toybox Twist | express | Markers | C → C | 70.22 | 176 | 2/8 | 0 | 0 | Yes | 376 | 47% | 6 | 1 + 1 | 4
 Toybox Twist | express | 250 ms | C → C | 69.58 | 190 | 3/8 | 0 | 0 | Yes | 440 | 56% | 6 | 1 + 1 | 4
-Toybox Twist | reverse | Markers | R → L | 68.83 | 140 | 4/8 | 0 | 50 | No | 390 | 47% | 9 | 0 + 0 | 8
-Toybox Twist | reverse | 250 ms | R → L | 68.90 | 139 | 5/8 | 0 | 50 | No | 439 | 56% | 9 | 0 + 0 | 8
+Toybox Twist | reverse | Markers | R → L | 68.64 | 146 | 5/8 | 0 | 50 | No | 446 | 56% | 9 | 0 + 0 | 8
+Toybox Twist | reverse | 250 ms | R → L | 69.00 | 141 | 5/8 | 0 | 50 | No | 441 | 56% | 9 | 0 + 0 | 8
 Buttercup Acres | barn | Markers | L → R → L | 67.64 | 157 | 8/8 | 3 | 0 | No | 707 | 82% | 10 | 9 + 1 | 10
 Buttercup Acres | barn | 250 ms | L → R → L | 67.64 | 157 | 8/8 | 3 | 0 | No | 707 | 82% | 10 | 9 + 1 | 10
 Buttercup Acres | pasture | Markers | R → L → R | 68.23 | 132 | 2/8 | 28 | 0 | Yes | 1732 | 47% | 9 | 7 + 1 | 13

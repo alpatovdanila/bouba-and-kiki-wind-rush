@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { replayPage } from './replay-page.mjs'
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 import { playSteering } from '../tests/controls.js'
@@ -11,7 +12,7 @@ const server = await createServer({
 })
 await server.listen()
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
-const page = await browser.newPage({ viewport: { width: 1440, height: 850 } })
+const page = await replayPage(browser, { viewport: { width: 1440, height: 850 } })
 const errors = []
 const shot = (name) => page.screenshot({ path: 'review/browser-' + name + '.png' })
 const save = () => page.evaluate(() => JSON.parse(localStorage.getItem('wind-rush.sky-orchard.v1')))

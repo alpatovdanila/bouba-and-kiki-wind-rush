@@ -60,7 +60,7 @@ Measured in decimal MB. Source MP3s and Blender files stay in the local authorin
 | Six original effects | 0.035 MB | 0.022 MB |
 | All 27 effects including the six originals | | 0.220 MB |
 
-The full static site occupies 14.74 MB, down from 18.46 MB in the previous build. Substituting plain GLBs, four source MP3s and the six original M4As for the packed assets gives a 41.09 MB comparison build. That comparison holds the other files constant and excludes the 21 additional effects. It is an estimate based on asset sizes. The player downloads only the effects and music needed for the selected level.
+The full static site occupies 14.75 MB, down from 18.46 MB in the previous build. Substituting plain GLBs, four source MP3s and the six original M4As for the packed assets gives a 41.10 MB comparison build. That comparison holds the other files constant and excludes the 21 additional effects. It is an estimate based on asset sizes. The player downloads only the effects and music needed for the selected level.
 
 ## Runtime checks
 
